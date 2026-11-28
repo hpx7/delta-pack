@@ -156,7 +156,7 @@ Class Encoder  <a class="header-action link-secondary" title="View source" href=
 
   <h3 id="DeltaPack_Encoder__ctor" data-uid="DeltaPack.Encoder.#ctor">
   Encoder()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L24"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L33"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"></div>
@@ -178,6 +178,46 @@ Class Encoder  <a class="header-action link-secondary" title="View source" href=
 
 
 
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="DeltaPack_Encoder_MinVersion_" data-uid="DeltaPack.Encoder.MinVersion*"></a>
+
+  <h3 id="DeltaPack_Encoder_MinVersion" data-uid="DeltaPack.Encoder.MinVersion">
+  MinVersion
+  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L31"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Baseline version used by this encoder's diff paths. Fields / entries whose recorded dirty
+version is &gt; <a class="xref" href="DeltaPack.Encoder.html#DeltaPack_Encoder_MinVersion">MinVersion</a> are treated as &quot;changed since the baseline&quot; and
+included in the diff; everything else is skipped. <a class="xref" href="DeltaPack.SyncSession-1.html">SyncSession&lt;T&gt;</a> sets this
+automatically from its per-session scalar; raw EncodeDiff callers can leave
+it at its default of -1 to include every field.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long MinVersion { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
   <h2 class="section" id="methods">Methods
 </h2>
 
@@ -186,7 +226,7 @@ Class Encoder  <a class="header-action link-secondary" title="View source" href=
 
   <h3 id="DeltaPack_Encoder_PushArrayDiff__1_System_Collections_Generic_IList___0__System_Collections_Generic_IList___0__System_Func___0___0_System_Boolean__System_Action___0_DeltaPack_Encoder__System_Action___0___0_DeltaPack_Encoder__" data-uid="DeltaPack.Encoder.PushArrayDiff``1(System.Collections.Generic.IList{``0},System.Collections.Generic.IList{``0},System.Func{``0,``0,System.Boolean},System.Action{``0,DeltaPack.Encoder},System.Action{``0,``0,DeltaPack.Encoder})">
   PushArrayDiff&lt;T&gt;(IList&lt;T&gt;, IList&lt;T&gt;, Func&lt;T, T, bool&gt;, Action&lt;T, Encoder&gt;, Action&lt;T, T, Encoder&gt;)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L277"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L259"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"></div>
@@ -230,7 +270,7 @@ Class Encoder  <a class="header-action link-secondary" title="View source" href=
 
   <h3 id="DeltaPack_Encoder_PushArray__1_System_Collections_Generic_IList___0__System_Action___0_DeltaPack_Encoder__" data-uid="DeltaPack.Encoder.PushArray``1(System.Collections.Generic.IList{``0},System.Action{``0,DeltaPack.Encoder})">
   PushArray&lt;T&gt;(IList&lt;T&gt;, Action&lt;T, Encoder&gt;)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L134"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L143"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"></div>
@@ -268,7 +308,7 @@ Class Encoder  <a class="header-action link-secondary" title="View source" href=
 
   <h3 id="DeltaPack_Encoder_PushBitPackedInt_System_Int64_System_Int64_System_Int64_System_Int32_" data-uid="DeltaPack.Encoder.PushBitPackedInt(System.Int64,System.Int64,System.Int64,System.Int32)">
   PushBitPackedInt(long, long, long, int)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L114"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L123"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"></div>
@@ -305,7 +345,7 @@ Class Encoder  <a class="header-action link-secondary" title="View source" href=
 
   <h3 id="DeltaPack_Encoder_PushBitPackedIntDiff_System_Int64_System_Int64_System_Int64_System_Int64_System_Int32_" data-uid="DeltaPack.Encoder.PushBitPackedIntDiff(System.Int64,System.Int64,System.Int64,System.Int64,System.Int32)">
   PushBitPackedIntDiff(long, long, long, long, int)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L207"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L195"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"></div>
@@ -344,7 +384,7 @@ Class Encoder  <a class="header-action link-secondary" title="View source" href=
 
   <h3 id="DeltaPack_Encoder_PushBoolean_System_Boolean_" data-uid="DeltaPack.Encoder.PushBoolean(System.Boolean)">
   PushBoolean(bool)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L104"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L113"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"></div>
@@ -375,7 +415,7 @@ Class Encoder  <a class="header-action link-secondary" title="View source" href=
 
   <h3 id="DeltaPack_Encoder_PushBooleanDiff_System_Boolean_System_Boolean_" data-uid="DeltaPack.Encoder.PushBooleanDiff(System.Boolean,System.Boolean)">
   PushBooleanDiff(bool, bool)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L201"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L189"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"></div>
@@ -408,7 +448,7 @@ Class Encoder  <a class="header-action link-secondary" title="View source" href=
 
   <h3 id="DeltaPack_Encoder_PushBoundedInt_System_Int64_System_Int64_" data-uid="DeltaPack.Encoder.PushBoundedInt(System.Int64,System.Int64)">
   PushBoundedInt(long, long)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L76"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L85"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"></div>
@@ -441,7 +481,7 @@ Class Encoder  <a class="header-action link-secondary" title="View source" href=
 
   <h3 id="DeltaPack_Encoder_PushBoundedIntDiff_System_Int64_System_Int64_System_Int64_" data-uid="DeltaPack.Encoder.PushBoundedIntDiff(System.Int64,System.Int64,System.Int64)">
   PushBoundedIntDiff(long, long, long)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L192"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L180"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"></div>
@@ -476,7 +516,7 @@ Class Encoder  <a class="header-action link-secondary" title="View source" href=
 
   <h3 id="DeltaPack_Encoder_PushEnum_System_Int32_System_Int32_" data-uid="DeltaPack.Encoder.PushEnum(System.Int32,System.Int32)">
   PushEnum(int, int)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L107"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L116"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"></div>
@@ -509,7 +549,7 @@ Class Encoder  <a class="header-action link-secondary" title="View source" href=
 
   <h3 id="DeltaPack_Encoder_PushEnumDiff_System_Int32_System_Int32_System_Int32_" data-uid="DeltaPack.Encoder.PushEnumDiff(System.Int32,System.Int32,System.Int32)">
   PushEnumDiff(int, int, int)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L204"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L192"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"></div>
@@ -544,7 +584,7 @@ Class Encoder  <a class="header-action link-secondary" title="View source" href=
 
   <h3 id="DeltaPack_Encoder_PushFieldDiff__1___0___0_System_Func___0___0_System_Boolean__System_Action___0___0_DeltaPack_Encoder__" data-uid="DeltaPack.Encoder.PushFieldDiff``1(``0,``0,System.Func{``0,``0,System.Boolean},System.Action{``0,``0,DeltaPack.Encoder})">
   PushFieldDiff&lt;T&gt;(T, T, Func&lt;T, T, bool&gt;, Action&lt;T, T, Encoder&gt;)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L233"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L215"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"></div>
@@ -586,7 +626,7 @@ Class Encoder  <a class="header-action link-secondary" title="View source" href=
 
   <h3 id="DeltaPack_Encoder_PushFloat_System_Single_" data-uid="DeltaPack.Encoder.PushFloat(System.Single)">
   PushFloat(float)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L90"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L99"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"></div>
@@ -617,7 +657,7 @@ Class Encoder  <a class="header-action link-secondary" title="View source" href=
 
   <h3 id="DeltaPack_Encoder_PushFloatDiff_System_Single_System_Single_" data-uid="DeltaPack.Encoder.PushFloatDiff(System.Single,System.Single)">
   PushFloatDiff(float, float)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L195"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L183"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"></div>
@@ -650,7 +690,7 @@ Class Encoder  <a class="header-action link-secondary" title="View source" href=
 
   <h3 id="DeltaPack_Encoder_PushFloatQuantized_System_Single_System_Single_" data-uid="DeltaPack.Encoder.PushFloatQuantized(System.Single,System.Single)">
   PushFloatQuantized(float, float)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L97"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L106"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"></div>
@@ -683,7 +723,7 @@ Class Encoder  <a class="header-action link-secondary" title="View source" href=
 
   <h3 id="DeltaPack_Encoder_PushFloatQuantizedDiff_System_Single_System_Single_System_Single_" data-uid="DeltaPack.Encoder.PushFloatQuantizedDiff(System.Single,System.Single,System.Single)">
   PushFloatQuantizedDiff(float, float, float)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L198"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L186"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"></div>
@@ -718,7 +758,7 @@ Class Encoder  <a class="header-action link-secondary" title="View source" href=
 
   <h3 id="DeltaPack_Encoder_PushInt_System_Int64_" data-uid="DeltaPack.Encoder.PushInt(System.Int64)">
   PushInt(long)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L70"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L79"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"></div>
@@ -749,7 +789,7 @@ Class Encoder  <a class="header-action link-secondary" title="View source" href=
 
   <h3 id="DeltaPack_Encoder_PushIntDiff_System_Int64_System_Int64_" data-uid="DeltaPack.Encoder.PushIntDiff(System.Int64,System.Int64)">
   PushIntDiff(long, long)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L189"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L177"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"></div>
@@ -782,7 +822,7 @@ Class Encoder  <a class="header-action link-secondary" title="View source" href=
 
   <h3 id="DeltaPack_Encoder_PushObjectDiff__1___0___0_System_Func___0___0_System_Boolean__System_Action___0___0_DeltaPack_Encoder__" data-uid="DeltaPack.Encoder.PushObjectDiff``1(``0,``0,System.Func{``0,``0,System.Boolean},System.Action{``0,``0,DeltaPack.Encoder})">
   PushObjectDiff&lt;T&gt;(T, T, Func&lt;T, T, bool&gt;, Action&lt;T, T, Encoder&gt;)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L212"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L200"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"></div>
@@ -824,7 +864,7 @@ Class Encoder  <a class="header-action link-secondary" title="View source" href=
 
   <h3 id="DeltaPack_Encoder_PushOptionalDiff__1_System_Nullable___0__System_Nullable___0__System_Action___0_DeltaPack_Encoder__System_Action___0___0_DeltaPack_Encoder__" data-uid="DeltaPack.Encoder.PushOptionalDiff``1(System.Nullable{``0},System.Nullable{``0},System.Action{``0,DeltaPack.Encoder},System.Action{``0,``0,DeltaPack.Encoder})">
   PushOptionalDiff&lt;T&gt;(T?, T?, Action&lt;T, Encoder&gt;, Action&lt;T, T, Encoder&gt;)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L260"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L242"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"></div>
@@ -866,7 +906,7 @@ Class Encoder  <a class="header-action link-secondary" title="View source" href=
 
   <h3 id="DeltaPack_Encoder_PushOptionalDiff__1___0___0_System_Action___0_DeltaPack_Encoder__System_Action___0___0_DeltaPack_Encoder__" data-uid="DeltaPack.Encoder.PushOptionalDiff``1(``0,``0,System.Action{``0,DeltaPack.Encoder},System.Action{``0,``0,DeltaPack.Encoder})">
   PushOptionalDiff&lt;T&gt;(T?, T?, Action&lt;T, Encoder&gt;, Action&lt;T, T, Encoder&gt;)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L243"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L225"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"></div>
@@ -908,7 +948,7 @@ Class Encoder  <a class="header-action link-secondary" title="View source" href=
 
   <h3 id="DeltaPack_Encoder_PushOptional__1___0_System_Action___0_DeltaPack_Encoder__" data-uid="DeltaPack.Encoder.PushOptional``1(``0,System.Action{``0,DeltaPack.Encoder})">
   PushOptional&lt;T&gt;(T?, Action&lt;T, Encoder&gt;)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L127"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L136"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"></div>
@@ -946,7 +986,7 @@ Class Encoder  <a class="header-action link-secondary" title="View source" href=
 
   <h3 id="DeltaPack_Encoder_PushRecordDiff__2_System_Collections_Generic_IDictionary___0___1__System_Collections_Generic_IDictionary___0___1__System_Func___1___1_System_Boolean__System_Action___0_DeltaPack_Encoder__System_Action___1_DeltaPack_Encoder__System_Action___1___1_DeltaPack_Encoder__" data-uid="DeltaPack.Encoder.PushRecordDiff``2(System.Collections.Generic.IDictionary{``0,``1},System.Collections.Generic.IDictionary{``0,``1},System.Func{``1,``1,System.Boolean},System.Action{``0,DeltaPack.Encoder},System.Action{``1,DeltaPack.Encoder},System.Action{``1,``1,DeltaPack.Encoder})">
   PushRecordDiff&lt;TKey, TValue&gt;(IDictionary&lt;TKey, TValue&gt;, IDictionary&lt;TKey, TValue&gt;, Func&lt;TValue, TValue, bool&gt;, Action&lt;TKey, Encoder&gt;, Action&lt;TValue, Encoder&gt;, Action&lt;TValue, TValue, Encoder&gt;)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L323"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L307"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"></div>
@@ -992,66 +1032,21 @@ Class Encoder  <a class="header-action link-secondary" title="View source" href=
 
   <a id="DeltaPack_Encoder_PushRecord_" data-uid="DeltaPack.Encoder.PushRecord*"></a>
 
-  <h3 id="DeltaPack_Encoder_PushRecord__2_DeltaPack_OrderedDict___0___1__System_Action___0_DeltaPack_Encoder__System_Action___1_DeltaPack_Encoder__" data-uid="DeltaPack.Encoder.PushRecord``2(DeltaPack.OrderedDict{``0,``1},System.Action{``0,DeltaPack.Encoder},System.Action{``1,DeltaPack.Encoder})">
-  PushRecord&lt;TKey, TValue&gt;(OrderedDict&lt;TKey, TValue&gt;, Action&lt;TKey, Encoder&gt;, Action&lt;TValue, Encoder&gt;)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L142"><i class="bi bi-code-slash"></i></a>
+  <h3 id="DeltaPack_Encoder_PushRecord__2_DeltaPack_DPDict___0___1__System_Action___0_DeltaPack_Encoder__System_Action___1_DeltaPack_Encoder__" data-uid="DeltaPack.Encoder.PushRecord``2(DeltaPack.DPDict{``0,``1},System.Action{``0,DeltaPack.Encoder},System.Action{``1,DeltaPack.Encoder})">
+  PushRecord&lt;TKey, TValue&gt;(DPDict&lt;TKey, TValue&gt;, Action&lt;TKey, Encoder&gt;, Action&lt;TValue, Encoder&gt;)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L151"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"></div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void PushRecord&lt;TKey, TValue&gt;(OrderedDict&lt;TKey, TValue&gt; val, Action&lt;TKey, Encoder&gt; innerKeyWrite, Action&lt;TValue, Encoder&gt; innerValWrite) where TKey : notnull</code></pre>
+    <pre><code class="lang-csharp hljs">public void PushRecord&lt;TKey, TValue&gt;(DPDict&lt;TKey, TValue&gt; val, Action&lt;TKey, Encoder&gt; innerKeyWrite, Action&lt;TValue, Encoder&gt; innerValWrite) where TKey : notnull</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
-    <dt><code>val</code> <a class="xref" href="DeltaPack.OrderedDict-2.html">OrderedDict</a>&lt;TKey, TValue&gt;</dt>
-    <dd></dd>
-    <dt><code>innerKeyWrite</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-2">Action</a>&lt;TKey, <a class="xref" href="DeltaPack.Encoder.html">Encoder</a>&gt;</dt>
-    <dd></dd>
-    <dt><code>innerValWrite</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-2">Action</a>&lt;TValue, <a class="xref" href="DeltaPack.Encoder.html">Encoder</a>&gt;</dt>
-    <dd></dd>
-  </dl>
-
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>TKey</code></dt>
-    <dd></dd>
-    <dt><code>TValue</code></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-  <a id="DeltaPack_Encoder_PushRecord_" data-uid="DeltaPack.Encoder.PushRecord*"></a>
-
-  <h3 id="DeltaPack_Encoder_PushRecord__2_DeltaPack_TrackedOrderedDict___0___1__System_Action___0_DeltaPack_Encoder__System_Action___1_DeltaPack_Encoder__" data-uid="DeltaPack.Encoder.PushRecord``2(DeltaPack.TrackedOrderedDict{``0,``1},System.Action{``0,DeltaPack.Encoder},System.Action{``1,DeltaPack.Encoder})">
-  PushRecord&lt;TKey, TValue&gt;(TrackedOrderedDict&lt;TKey, TValue&gt;, Action&lt;TKey, Encoder&gt;, Action&lt;TValue, Encoder&gt;)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L163"><i class="bi bi-code-slash"></i></a>
-  </h3>
-
-  <div class="markdown level1 summary"><p>Tracked-container overload — picked by overload resolution when the generated code
-passes a <a class="xref" href="DeltaPack.TrackedOrderedDict-2.html">TrackedOrderedDict&lt;TKey, TValue&gt;</a>. Same wire format as the
-<a class="xref" href="DeltaPack.OrderedDict-2.html">OrderedDict&lt;TKey, TValue&gt;</a> path.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void PushRecord&lt;TKey, TValue&gt;(TrackedOrderedDict&lt;TKey, TValue&gt; val, Action&lt;TKey, Encoder&gt; innerKeyWrite, Action&lt;TValue, Encoder&gt; innerValWrite) where TKey : notnull</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>val</code> <a class="xref" href="DeltaPack.TrackedOrderedDict-2.html">TrackedOrderedDict</a>&lt;TKey, TValue&gt;</dt>
+    <dt><code>val</code> <a class="xref" href="DeltaPack.DPDict-2.html">DPDict</a>&lt;TKey, TValue&gt;</dt>
     <dd></dd>
     <dt><code>innerKeyWrite</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-2">Action</a>&lt;TKey, <a class="xref" href="DeltaPack.Encoder.html">Encoder</a>&gt;</dt>
     <dd></dd>
@@ -1081,7 +1076,7 @@ passes a <a class="xref" href="DeltaPack.TrackedOrderedDict-2.html">TrackedOrder
 
   <h3 id="DeltaPack_Encoder_PushString_System_String_" data-uid="DeltaPack.Encoder.PushString(System.String)">
   PushString(string)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L36"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L45"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"></div>
@@ -1112,7 +1107,7 @@ passes a <a class="xref" href="DeltaPack.TrackedOrderedDict-2.html">TrackedOrder
 
   <h3 id="DeltaPack_Encoder_PushStringDiff_System_String_System_String_" data-uid="DeltaPack.Encoder.PushStringDiff(System.String,System.String)">
   PushStringDiff(string, string)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L183"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L171"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"></div>
@@ -1145,7 +1140,7 @@ passes a <a class="xref" href="DeltaPack.TrackedOrderedDict-2.html">TrackedOrder
 
   <h3 id="DeltaPack_Encoder_PushUInt_System_UInt64_" data-uid="DeltaPack.Encoder.PushUInt(System.UInt64)">
   PushUInt(ulong)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L84"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L93"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"></div>
@@ -1176,7 +1171,7 @@ passes a <a class="xref" href="DeltaPack.TrackedOrderedDict-2.html">TrackedOrder
 
   <h3 id="DeltaPack_Encoder_ToBuffer" data-uid="DeltaPack.Encoder.ToBuffer">
   ToBuffer()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L446"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/Encoder.cs/#L433"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"></div>

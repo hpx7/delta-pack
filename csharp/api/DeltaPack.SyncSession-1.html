@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class SyncSession&lt;T&gt; | DeltaPack ">
       
-      <meta name="description" content="A stateful handle over a one-way state-sync session between two endpoints.  Each endpoint holds a  representing the current shared view of the peer&#39;s state. The sender calls  to produce bytes; the receiver calls  to apply them. Both sides converge on the same view as long as messages are delivered in order.   The class handles the &quot;first call is full encode, subsequent are diffs&quot; distinction internally. It also ensures the sender&#39;s view always matches what the peer reconstructs — even when the user&#39;s state object has been mutated or reordered in ways that would break a raw EncodeDiff call.   Prefer the generated CreateSyncSession() factory on each schema type:  var session = GameState.CreateSyncSession();  The delegate-taking constructor below is the lower-level entry point — useful when you need to pass custom encode/decode/clone callbacks, but most callers should go through the factory.">
+      <meta name="description" content="A stateful handle over a one-way state-sync session between two endpoints.  Each session is bound to a  that owns its baseline / tombstone state, isolating it from any other session in the process.   Prefer the generated CreateSyncSession() / CreateSyncSession(Tracker) factories on each schema type:  var session = GameState.CreateSyncSession(myTracker);">
       <link rel="icon" href="../favicon.ico">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -89,7 +89,7 @@
 
 
   <h1 id="DeltaPack_SyncSession_1" data-uid="DeltaPack.SyncSession`1" class="text-break">
-Class SyncSession&lt;T&gt;  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/SyncSession.cs/#L30"><i class="bi bi-code-slash"></i></a>
+Class SyncSession&lt;T&gt;  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/SyncSession.cs/#L17"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -99,27 +99,14 @@ Class SyncSession&lt;T&gt;  <a class="header-action link-secondary" title="View 
 
   <div class="markdown summary"><p>A stateful handle over a one-way state-sync session between two endpoints.</p>
 <p>
-Each endpoint holds a <a class="xref" href="DeltaPack.SyncSession-1.html">SyncSession&lt;T&gt;</a> representing the current
-shared view of the peer's state. The sender calls <a class="xref" href="DeltaPack.SyncSession-1.html#DeltaPack_SyncSession_1_Encode__0_">Encode(T)</a> to
-produce bytes; the receiver calls <a class="xref" href="DeltaPack.SyncSession-1.html#DeltaPack_SyncSession_1_Decode_System_Byte___">Decode(byte[])</a> to apply them. Both
-sides converge on the same view as long as messages are delivered in order.
+Each session is bound to a <a class="xref" href="DeltaPack.Tracker.html">Tracker</a> that owns its baseline /
+tombstone state, isolating it from any other session in the process.
 </p>
 <p>
-The class handles the "first call is full encode, subsequent are diffs"
-distinction internally. It also ensures the sender's view always matches
-what the peer reconstructs — even when the user's <code>state</code> object has
-been mutated or reordered in ways that would break a raw
-<code>EncodeDiff</code> call.
+Prefer the generated <code>CreateSyncSession()</code> / <code>CreateSyncSession(Tracker)</code>
+factories on each schema type:
 </p>
-<p>
-Prefer the generated <code>CreateSyncSession()</code> factory on each schema type:
-</p>
-<pre><code class="lang-csharp">var session = GameState.CreateSyncSession();</code></pre>
-<p>
-The delegate-taking constructor below is the lower-level entry point — useful
-when you need to pass custom encode/decode/clone callbacks, but most callers
-should go through the factory.
-</p>
+<pre><code class="lang-csharp">var session = GameState.CreateSyncSession(myTracker);</code></pre>
 </div>
   <div class="markdown conceptual"></div>
 
@@ -179,12 +166,55 @@ should go through the factory.
 
   <a id="DeltaPack_SyncSession_1__ctor_" data-uid="DeltaPack.SyncSession`1.#ctor*"></a>
 
-  <h3 id="DeltaPack_SyncSession_1__ctor_System_Func__0_System_Byte____System_Func_System_Byte____0__System_Func__0__0_System_Byte____System_Func__0_System_Byte____0__System_Func__0__0__" data-uid="DeltaPack.SyncSession`1.#ctor(System.Func{`0,System.Byte[]},System.Func{System.Byte[],`0},System.Func{`0,`0,System.Byte[]},System.Func{`0,System.Byte[],`0},System.Func{`0,`0})">
-  SyncSession(Func&lt;T, byte[]&gt;, Func&lt;byte[], T&gt;, Func&lt;T, T, byte[]&gt;, Func&lt;T, byte[], T&gt;, Func&lt;T, T&gt;)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/SyncSession.cs/#L40"><i class="bi bi-code-slash"></i></a>
+  <h3 id="DeltaPack_SyncSession_1__ctor_DeltaPack_Tracker_System_Func__0_System_Byte____System_Func_System_Byte____0__System_Func__0__0_System_Byte____System_Func__0_System_Byte____0__System_Func__0__0__" data-uid="DeltaPack.SyncSession`1.#ctor(DeltaPack.Tracker,System.Func{`0,System.Byte[]},System.Func{System.Byte[],`0},System.Func{`0,`0,System.Byte[]},System.Func{`0,System.Byte[],`0},System.Func{`0,`0})">
+  SyncSession(Tracker, Func&lt;T, byte[]&gt;, Func&lt;byte[], T&gt;, Func&lt;T, T, byte[]&gt;, Func&lt;T, byte[], T&gt;, Func&lt;T, T&gt;)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/SyncSession.cs/#L28"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SyncSession(Tracker tracker, Func&lt;T, byte[]&gt; encode, Func&lt;byte[], T&gt; decode, Func&lt;T, T, byte[]&gt; encodeDiff, Func&lt;T, byte[], T&gt; decodeDiff, Func&lt;T, T&gt; clone)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tracker</code> <a class="xref" href="DeltaPack.Tracker.html">Tracker</a></dt>
+    <dd></dd>
+    <dt><code>encode</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;T, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>[]&gt;</dt>
+    <dd></dd>
+    <dt><code>decode</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>[], T&gt;</dt>
+    <dd></dd>
+    <dt><code>encodeDiff</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-3">Func</a>&lt;T, T, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>[]&gt;</dt>
+    <dd></dd>
+    <dt><code>decodeDiff</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-3">Func</a>&lt;T, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>[], T&gt;</dt>
+    <dd></dd>
+    <dt><code>clone</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;T, T&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="DeltaPack_SyncSession_1__ctor_" data-uid="DeltaPack.SyncSession`1.#ctor*"></a>
+
+  <h3 id="DeltaPack_SyncSession_1__ctor_System_Func__0_System_Byte____System_Func_System_Byte____0__System_Func__0__0_System_Byte____System_Func__0_System_Byte____0__System_Func__0__0__" data-uid="DeltaPack.SyncSession`1.#ctor(System.Func{`0,System.Byte[]},System.Func{System.Byte[],`0},System.Func{`0,`0,System.Byte[]},System.Func{`0,System.Byte[],`0},System.Func{`0,`0})">
+  SyncSession(Func&lt;T, byte[]&gt;, Func&lt;byte[], T&gt;, Func&lt;T, T, byte[]&gt;, Func&lt;T, byte[], T&gt;, Func&lt;T, T&gt;)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/SyncSession.cs/#L48"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Convenience overload binding to <a class="xref" href="DeltaPack.Tracker.html#DeltaPack_Tracker_Default">Default</a>. Use when you don't need
+per-domain isolation — typically untracked types or single-room apps.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
@@ -224,11 +254,10 @@ should go through the factory.
 
   <h3 id="DeltaPack_SyncSession_1_Current" data-uid="DeltaPack.SyncSession`1.Current">
   Current
-  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/SyncSession.cs/#L88"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/SyncSession.cs/#L106"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>The current view, or <code>null</code> if neither <a class="xref" href="DeltaPack.SyncSession-1.html#DeltaPack_SyncSession_1_Encode__0_">Encode(T)</a> nor
-<a class="xref" href="DeltaPack.SyncSession-1.html#DeltaPack_SyncSession_1_Decode_System_Byte___">Decode(byte[])</a> has been called.</p>
+  <div class="markdown level1 summary"><p>The current view, or <code>null</code> if neither <a class="xref" href="DeltaPack.SyncSession-1.html#DeltaPack_SyncSession_1_Encode__0_">Encode(T)</a> nor <a class="xref" href="DeltaPack.SyncSession-1.html#DeltaPack_SyncSession_1_Decode_System_Byte___">Decode(byte[])</a> has been called.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -253,6 +282,82 @@ should go through the factory.
 
 
 
+  <a id="DeltaPack_SyncSession_1_Tracker_" data-uid="DeltaPack.SyncSession`1.Tracker*"></a>
+
+  <h3 id="DeltaPack_SyncSession_1_Tracker" data-uid="DeltaPack.SyncSession`1.Tracker">
+  Tracker
+  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/SyncSession.cs/#L57"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The tracker this session's baselines are recorded against.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Tracker Tracker { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="DeltaPack.Tracker.html">Tracker</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="DeltaPack_SyncSession_1_UseTracking_" data-uid="DeltaPack.SyncSession`1.UseTracking*"></a>
+
+  <h3 id="DeltaPack_SyncSession_1_UseTracking" data-uid="DeltaPack.SyncSession`1.UseTracking">
+  UseTracking
+  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/SyncSession.cs/#L74"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Runtime toggle for the tracking fast paths. When <code>true</code> (default), every encoded
+view is registered with the session's tracker so subsequent <code>EncodeDiff</code> calls
+can use per-property dirty bits and per-key/per-index change maps to skip work. When
+<code>false</code>, the registration is skipped, baselines remain at -1, and the encoder
+falls back to comparison-based diff for the same wire output. Useful when the schema
+has tracking enabled at compile time but specific sessions don't want to pay the
+fast-path bookkeeping (e.g. short-lived sessions, or sessions where the baseline
+doesn't reflect actual mutation history).</p>
+<p>
+Setter-side overhead from <code>partial</code> tracked properties (NextVersion calls,
+PropagateToParent) is paid regardless — that's compile-time baked into the schema.
+This toggle only controls whether the encoder consults the recorded versions.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool UseTracking { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
   <h2 class="section" id="methods">Methods
 </h2>
 
@@ -261,11 +366,11 @@ should go through the factory.
 
   <h3 id="DeltaPack_SyncSession_1_Decode_System_Byte___" data-uid="DeltaPack.SyncSession`1.Decode(System.Byte[])">
   Decode(byte[])
-  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/SyncSession.cs/#L78"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/SyncSession.cs/#L99"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>Apply bytes received from the peer. First call expects a full encode;
-subsequent calls expect a diff. Returns the updated view.</p>
+  <div class="markdown level1 summary"><p>Apply bytes received from the peer. First call expects a full encode; subsequent calls
+expect a diff. Returns the updated view.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -299,13 +404,12 @@ subsequent calls expect a diff. Returns the updated view.</p>
 
   <h3 id="DeltaPack_SyncSession_1_Encode__0_" data-uid="DeltaPack.SyncSession`1.Encode(`0)">
   Encode(T)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/SyncSession.cs/#L60"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/SyncSession.cs/#L81"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>Produce bytes to send to the peer. First call emits a full encode;
-subsequent calls emit a diff against the current view. Either way,
-the internal view is updated to match what the peer will hold after
-applying the returned bytes.</p>
+  <div class="markdown level1 summary"><p>Produce bytes to send to the peer. First call emits a full encode; subsequent calls
+emit a diff against the current view. Either way, the internal view is updated to
+match what the peer will hold after applying the returned bytes.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -339,7 +443,7 @@ applying the returned bytes.</p>
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/SyncSession.cs/#L30" class="edit-link">Edit this page</a>
+          <a href="https://github.com/hpx7/delta-pack/blob/main/csharp/src/SyncSession.cs/#L17" class="edit-link">Edit this page</a>
         </div>
 
 
