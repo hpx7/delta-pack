@@ -1381,6 +1381,18 @@ describe("Edge Cases - Nested Containers", () => {
       const decoded = api.decodeDiff(state1, diff);
       expect(api.equals(decoded, state2)).toBe(true);
     });
+
+    it("should round-trip boolean arrays with runs longer than 269 bits", () => {
+      const state270: BoolArray = { flags: Array(270).fill(false) };
+      expect(api.decode(api.encode(state270))).toEqual(state270);
+
+      const state3651: BoolArray = { flags: Array(3651).fill(true) };
+      expect(api.decode(api.encode(state3651))).toEqual(state3651);
+
+      const changed: BoolArray = { flags: Array(3651).fill(false) };
+      const diff = api.encodeDiff(state3651, changed);
+      expect(api.decodeDiff(state3651, diff)).toEqual(changed);
+    });
   });
 });
 

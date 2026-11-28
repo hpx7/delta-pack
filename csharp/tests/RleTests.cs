@@ -148,17 +148,27 @@ public class RleTests
     }
 
     [Fact]
-    public void RunOf270_ThrowsException()
+    public void RunOf270_RoundTrips()
     {
         var writer = new RleWriter();
         writer.Reset();
 
-        // Push 270 identical bits - should throw on WriteToBuffer
         for (var i = 0; i < 270; i++)
             writer.PushBit(true);
 
         var output = new byte[1024];
-        Assert.Throws<InvalidOperationException>(() => writer.WriteToBuffer(output, 0));
+        var len = writer.WriteToBuffer(output, 0);
+        var decoded = Decode(output[..len], 270);
+        Assert.Equal(Enumerable.Repeat(true, 270), decoded);
+    }
+
+    [Fact]
+    public void RunOf3651_RoundTrips()
+    {
+        var bits = Enumerable.Repeat(false, 3651).ToList();
+        var output = Encode(bits);
+        var decoded = Decode(output, bits.Count);
+        Assert.Equal(bits, decoded);
     }
 
     [Fact]
