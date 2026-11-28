@@ -8,6 +8,10 @@ on:
       - "rust/delta-pack-derive/Cargo.toml"
       - ".github/workflows/rust-publish.yml"
 
+concurrency:
+  group: github-pages-deploy
+  cancel-in-progress: false
+
 jobs:
   publish:
     name: Build and publish to crates.io

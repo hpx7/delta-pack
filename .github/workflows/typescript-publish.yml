@@ -7,6 +7,10 @@ on:
       - "typescript/package.json"
       - ".github/workflows/typescript-publish.yml"
 
+concurrency:
+  group: github-pages-deploy
+  cancel-in-progress: false
+
 jobs:
   publish:
     name: Build and publish to NPM
