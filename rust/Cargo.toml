@@ -14,7 +14,7 @@ categories = ["encoding", "game-development", "network-programming"]
 members = [".", "benchmarks", "delta-pack-derive"]
 
 [workspace.package]
-version = "0.3.0"
+version = "0.3.1"
 edition = "2021"
 rust-version = "1.80"
 license = "MIT"
@@ -23,7 +23,7 @@ repository = "https://github.com/hpx7/delta-pack"
 [dependencies]
 serde = { version = "1", features = ["derive"] }
 indexmap = { version = "2", features = ["serde"] }
-delta-pack-derive = { path = "delta-pack-derive", version = "0.3.0" }
+delta-pack-derive = { path = "delta-pack-derive", version = "0.3.1" }
 
 [dev-dependencies]
 serde_json = "1"
