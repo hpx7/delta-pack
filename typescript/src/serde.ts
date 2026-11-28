@@ -218,10 +218,11 @@ export class RleWriter {
       this.writeBits(0b1100 | (count - 4), 4);
     } else if (count <= 13) {
       this.writeBits((0b1110 << 3) | (count - 6), 7);
-    } else if (count <= 269) {
+    } else if (count <= 268) {
       this.writeBits((0b1111 << 8) | (count - 14), 12);
     } else {
-      throw new Error("RLE count too large: " + count);
+      this.writeBits((0b1111 << 8) | 255, 12);
+      this.emitRunLength(count - 268);
     }
   }
 }
@@ -289,7 +290,8 @@ export class RleReader {
     if (!this.readBit()) return this.readBits(1) + 2;
     if (!this.readBit()) return this.readBits(1) + 4;
     if (!this.readBit()) return this.readBits(3) + 6;
-    return this.readBits(8) + 14;
+    const count = this.readBits(8);
+    return count === 255 ? 268 + this.decodeRunLength() : count + 14;
   }
 
   private readBits(numBits: number): number {

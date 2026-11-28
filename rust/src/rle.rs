@@ -106,10 +106,11 @@ impl RleWriter {
             self.write_bits(0b1100 | (count - 4), 4);
         } else if count <= 13 {
             self.write_bits((0b1110 << 3) | (count - 6), 7);
-        } else if count <= 269 {
+        } else if count <= 268 {
             self.write_bits((0b1111 << 8) | (count - 14), 12);
         } else {
-            panic!("RLE count too large: {}", count);
+            self.write_bits((0b1111 << 8) | 255, 12);
+            self.emit_run_length(count - 268);
         }
     }
 }
@@ -230,7 +231,12 @@ impl<'a> RleReader<'a> {
         if self.read_bit() == 0 {
             return self.read_bits(3) + 6;
         }
-        self.read_bits(8) + 14
+        let count = self.read_bits(8);
+        if count == 255 {
+            268 + self.decode_run_length()
+        } else {
+            count + 14
+        }
     }
 }
 
@@ -302,6 +308,22 @@ mod tests {
         let mut reader = RleReader::new(&output);
         for _ in 0..10 {
             assert!(reader.next_bit());
+        }
+    }
+
+    #[test]
+    fn test_rle_long_run() {
+        let mut writer = RleWriter::new();
+        for _ in 0..3651 {
+            writer.push_bit(false);
+        }
+
+        let mut output = Vec::new();
+        writer.write_to_buffer(&mut output);
+
+        let mut reader = RleReader::new(&output);
+        for _ in 0..3651 {
+            assert!(!reader.next_bit());
         }
     }
 

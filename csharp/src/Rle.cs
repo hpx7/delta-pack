@@ -120,13 +120,14 @@ public class RleWriter
         {
             WriteBits((0b1110 << 3) | (count - 6), 7);
         }
-        else if (count <= 269)
+        else if (count <= 268)
         {
             WriteBits((0b1111 << 8) | (count - 14), 12);
         }
         else
         {
-            throw new InvalidOperationException($"RLE count too large: {count}");
+            WriteBits((0b1111 << 8) | 255, 12);
+            EmitRunLength(count - 268);
         }
     }
 
@@ -231,7 +232,8 @@ public class RleReader
         if (ReadBit() == 0) return ReadBits(1) + 2;
         if (ReadBit() == 0) return ReadBits(1) + 4;
         if (ReadBit() == 0) return ReadBits(3) + 6;
-        return ReadBits(8) + 14;
+        var count = ReadBits(8);
+        return count == 255 ? 268 + DecodeRunLength() : count + 14;
     }
 
     private static (int value, int bytesRead) ReadReverseUVarint(byte[] buf)
