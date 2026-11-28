@@ -9,6 +9,10 @@ on:
       - ".github/workflows/website-deploy.yml"
   workflow_dispatch:
 
+concurrency:
+  group: github-pages-deploy
+  cancel-in-progress: false
+
 jobs:
   deploy:
     name: Build and deploy website

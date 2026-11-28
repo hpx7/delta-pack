@@ -7,6 +7,10 @@ on:
       - "csharp/src/DeltaPack.csproj"
       - ".github/workflows/csharp-publish.yml"
 
+concurrency:
+  group: github-pages-deploy
+  cancel-in-progress: false
+
 jobs:
   publish:
     name: Build and publish to NuGet
